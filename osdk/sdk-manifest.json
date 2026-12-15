@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-trading-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOilTrading",
+  "ontologySha256": "be1be5b9aef1699a12d0b6a66b3761bed4c751e159d5083e9dfa84f3021ac108",
+  "ontologyMetadataSha256": "5c5a3a5657209d544f7a4664451c654af749e2621feb24f619e9a1109b236401",
+  "sdkTreeSha256": "68409c4ccd6f3b95cb6e0da9e4796b67b69722cf826ab0b82ad6d0028db295cf",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "77b110bafd12283e2efa9d6b0afafbdb9513844c5079a26d1bdc46bdf834799c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ad3289a14f4c02ea1cb6ef097068ffca2a9cef9183255f1355cdf06fdaa1c9f5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8dbe183d8d2610c286d19fa8b238837c149a2e9b8f1fc9d75ced44a919530f39"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRefinerySchedule.ts",
+      "sha256": "8617db6ba18d3995c331999e6679c5f09994669c64f5f3d5cf8e7ab004cb6d33"
+    },
+    {
+      "path": "sdk/ontology/actions/executeTradeOrder.ts",
+      "sha256": "5b3fedfe4c8bfba0ffb10a95c0b4520b056d33e3b6a390c8ed12f41627ce7a62"
+    },
+    {
+      "path": "sdk/ontology/actions/inspectPipelineSegment.ts",
+      "sha256": "c95608e396915467e3737be1f162c632b0adbb32a1276da156c51a63ec9f1729"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileSettlement.ts",
+      "sha256": "82e9c546c4e491dd50d5e01dc9031df1b6901be36b3e88a824d2a5c919d74d22"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTradeOrder.ts",
+      "sha256": "778eade6b9c35f5b3d06b41db91c99f40b677b4bcd7fe496cf45379666ad57fe"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "11886a5e3ba05d77b876292843a7c941cb3be7af9c75f619e934bb300c7b19ea"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cad4f54adc84ecf4fb3c2d24a5ceeded3d76929a5eac6f739e555fcd12d4f06f"
+    },
+    {
+      "path": "sdk/ontology/objects/CrudeOilPosition.ts",
+      "sha256": "4a56b6df564852876642c532cc04f0dd74eaba655e6af6ddcee15daa7af33592"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineLogistics.ts",
+      "sha256": "f8c504c9835896446eea3736b7ca941459077a8f2eff34fe3eac843cb8848a85"
+    },
+    {
+      "path": "sdk/ontology/objects/RefinerySchedule.ts",
+      "sha256": "c2e675a78e70da24caab8245c37e8b94d4a822745ae48c1fd2ae10916da92ca9"
+    },
+    {
+      "path": "sdk/ontology/objects/SettlementRecord.ts",
+      "sha256": "cb063c948c818a9e05b3e86c3a8542e2c647db9b46c05a7b98f6e2878f4f898e"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeOrder.ts",
+      "sha256": "65f2238f85a8d48a15f17fd7103ffd55c5405285ddc7e116fdcd3963b814cd49"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
