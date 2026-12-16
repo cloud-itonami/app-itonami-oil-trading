@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PipelineLogistics } from './PipelineLogistics.js';
-import type { CrudeOilPosition } from './CrudeOilPosition.js';
+import type { SettlementRecord } from './SettlementRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,53 @@ import type {
 
 export namespace RefinerySchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveFrom'
+    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'refineryName'
-    | 'scheduleEnd'
-    | 'scheduleStart'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduleCode'
     | 'throughputCapacity'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'yieldRate';
 
   export interface Links {
-    readonly pipelineRecord: $SingleLinkAccessor<PipelineLogistics>;
-    readonly positionRecords: CrudeOilPosition.ObjectSet;
+    readonly pipelineSegments: PipelineLogistics.ObjectSet;
+    readonly settlementRecords: SettlementRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveFrom'
+     */
+    readonly effectiveFrom: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveTo'
+     */
+    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +98,21 @@ export namespace RefinerySchedule {
     /**
      *   property status: active
      *
-     *   display name: 'RefineryName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly refineryName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduleEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleStart'
+     *   display name: 'ScheduleCode'
      */
-    readonly scheduleStart: $PropType['timestamp'] | undefined;
+    readonly scheduleCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +131,12 @@ export namespace RefinerySchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'YieldRate'
+     */
+    readonly yieldRate: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +167,7 @@ export interface RefinerySchedule extends $ObjectTypeDefinition {
     strictProps: RefinerySchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RefinerySchedule';
-    description: 'A production and processing schedule for a refinery, mapping crude feedstock to refined output windows.';
+    description: 'A refinery processing schedule defining throughput windows and product yield targets.';
     displayName: 'Refinery Schedule';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface RefinerySchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipelineRecord: $ObjectMetadata.Link<PipelineLogistics, false>;
-      positionRecords: $ObjectMetadata.Link<CrudeOilPosition, true>;
+      pipelineSegments: $ObjectMetadata.Link<PipelineLogistics, true>;
+      settlementRecords: $ObjectMetadata.Link<SettlementRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +192,27 @@ export interface RefinerySchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveFrom'
+       */
+      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveTo'
+       */
+      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +246,21 @@ export interface RefinerySchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RefineryName'
+       *   display name: 'OntologyVerificationState'
        */
-      refineryName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduleEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleStart'
+       *   display name: 'ScheduleCode'
        */
-      scheduleStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      scheduleCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +279,12 @@ export interface RefinerySchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'YieldRate'
+       */
+      yieldRate: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.RefinerySchedule';
     status: 'ACTIVE';

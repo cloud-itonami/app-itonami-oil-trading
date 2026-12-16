@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateRefinerySchedule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    effectiveFrom: {
+      displayName: 'EffectiveFrom';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    effectiveTo: {
+      displayName: 'EffectiveTo';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -47,23 +65,23 @@ export namespace activateRefinerySchedule {
       nullable: true;
       type: 'boolean';
     };
-    refineryName: {
-      displayName: 'RefineryName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduleCode: {
+      displayName: 'ScheduleCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    scheduleEnd: {
-      displayName: 'ScheduleEnd';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    scheduleStart: {
-      displayName: 'ScheduleStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     throughputCapacity: {
       displayName: 'ThroughputCapacity';
@@ -83,13 +101,25 @@ export namespace activateRefinerySchedule {
       nullable: false;
       type: 'string';
     };
+    yieldRate: {
+      displayName: 'YieldRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Activates a refinery processing schedule for the defined time window.
+   * Activates a refinery processing schedule, setting isActive to true and validating throughput capacity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly effectiveTo?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +131,25 @@ export namespace activateRefinerySchedule {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly refineryName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduleEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduleStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly scheduleCode: ActionParam.PrimitiveType<'string'>;
 
     readonly throughputCapacity: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly yieldRate: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a refinery processing schedule for the defined time window.
+     * Activates a refinery processing schedule, setting isActive to true and validating throughput capacity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateRefinerySchedule.Params,
@@ -132,29 +164,33 @@ export namespace activateRefinerySchedule {
 }
 
 /**
- * Activates a refinery processing schedule for the defined time window.
+ * Activates a refinery processing schedule, setting isActive to true and validating throughput capacity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveTo]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} refineryName
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduleEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduleStart
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scheduleCode
  * @param {ActionParam.PrimitiveType<"integer">} throughputCapacity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} yieldRate
  */
 export interface activateRefinerySchedule extends ActionDefinition<activateRefinerySchedule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateRefinerySchedule';
-    description: 'Activates a refinery processing schedule for the defined time window.';
+    description: 'Activates a refinery processing schedule, setting isActive to true and validating throughput capacity.';
     displayName: 'Activate Refinery Schedule';
     modifiedEntities: {
       RefinerySchedule: {

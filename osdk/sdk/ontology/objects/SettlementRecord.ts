@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrudeOilPosition } from './CrudeOilPosition.js';
+import type { TradeOrder } from './TradeOrder.js';
+import type { RefinerySchedule } from './RefinerySchedule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +18,47 @@ import type {
 
 export namespace SettlementRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'counterpartyCode'
     | 'createdAt'
-    | 'deliveryPort'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReconciled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'settledAmountUsd'
     | 'settledAt'
-    | 'settlementAmount'
+    | 'settledBarrels'
+    | 'settlementReference'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly positionRecord: $SingleLinkAccessor<CrudeOilPosition>;
+    readonly schedulingRefineries: $SingleLinkAccessor<RefinerySchedule>;
+    readonly tradeOrders: TradeOrder.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryPort'
+     *   display name: 'CounterpartyCode'
      */
-    readonly deliveryPort: $PropType['string'] | undefined;
+    readonly counterpartyCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +92,39 @@ export namespace SettlementRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettledAmountUsd'
+     */
+    readonly settledAmountUsd: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SettledAt'
      */
     readonly settledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementAmount'
+     *   display name: 'SettledBarrels'
      */
-    readonly settlementAmount: $PropType['double'] | undefined;
+    readonly settledBarrels: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementReference'
+     */
+    readonly settlementReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +167,7 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     strictProps: SettlementRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SettlementRecord';
-    description: 'A financial settlement record tied to a completed trade, capturing cash flows and delivery confirmations.';
+    description: 'A financial settlement record reconciling trade orders against delivered volumes and pricing.';
     displayName: 'Settlement Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +176,14 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      positionRecord: $ObjectMetadata.Link<CrudeOilPosition, false>;
+      schedulingRefineries: $ObjectMetadata.Link<RefinerySchedule, false>;
+      tradeOrders: $ObjectMetadata.Link<TradeOrder, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +192,21 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryPort'
+       *   display name: 'CounterpartyCode'
        */
-      deliveryPort: $PropertyDef<'string', 'nullable', 'single'>;
+      counterpartyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +240,39 @@ export interface SettlementRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettledAmountUsd'
+       */
+      settledAmountUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SettledAt'
        */
       settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementAmount'
+       *   display name: 'SettledBarrels'
        */
-      settlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      settledBarrels: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementReference'
+       */
+      settlementReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-trading-v1",
   "ontologyApiName": "cloudItonamiAppItonamiOilTrading",
-  "ontologySha256": "be1be5b9aef1699a12d0b6a66b3761bed4c751e159d5083e9dfa84f3021ac108",
-  "ontologyMetadataSha256": "5c5a3a5657209d544f7a4664451c654af749e2621feb24f619e9a1109b236401",
-  "sdkTreeSha256": "68409c4ccd6f3b95cb6e0da9e4796b67b69722cf826ab0b82ad6d0028db295cf",
-  "fileCount": 18,
+  "ontologySha256": "334632566aa27b9b4da674bd7b8624afe10f0027ece50f9d571e286f0af7e9b3",
+  "ontologyMetadataSha256": "3b30ff8d91a0b4561c788d4aa73191a45584663419cb7c0078dc7b3f583c2b9a",
+  "sdkTreeSha256": "be04f1cde82da2ad6eedf1c008eeeb2ff5874d8eabdc1554d83ab60539ac5067",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "77b110bafd12283e2efa9d6b0afafbdb9513844c5079a26d1bdc46bdf834799c"
+      "sha256": "b64ea72cbfa4565e35f515aab1cc2e1a6dfc40548a5545899b4c51f03cb2c31f"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "ad3289a14f4c02ea1cb6ef097068ffca2a9cef9183255f1355cdf06fdaa1c9f5"
+      "sha256": "672b98a6f6ed5e83dc407ba5be3772de3e0fe202011ca32641c0ec90da95221d"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/activateRefinerySchedule.ts",
-      "sha256": "8617db6ba18d3995c331999e6679c5f09994669c64f5f3d5cf8e7ab004cb6d33"
+      "sha256": "ae2d8ef3e652411f63bc9a28f14c1bfe815b230ff3d77a6d7535fa4a2cc81ed6"
     },
     {
       "path": "sdk/ontology/actions/executeTradeOrder.ts",
-      "sha256": "5b3fedfe4c8bfba0ffb10a95c0b4520b056d33e3b6a390c8ed12f41627ce7a62"
+      "sha256": "09114b3799d644884bdb7ea01ec8d9b8b7555a320ced5b9e26fbdfcc610156f2"
     },
     {
       "path": "sdk/ontology/actions/inspectPipelineSegment.ts",
-      "sha256": "c95608e396915467e3737be1f162c632b0adbb32a1276da156c51a63ec9f1729"
+      "sha256": "1dbfb69a6b89d7f25d681c4563488d1cb5004217dd17acac9d39dd35e15a3d4b"
     },
     {
       "path": "sdk/ontology/actions/reconcileSettlement.ts",
-      "sha256": "82e9c546c4e491dd50d5e01dc9031df1b6901be36b3e88a824d2a5c919d74d22"
+      "sha256": "f354e47de7ea3c8c6d2a67ecb32542eb33461cb2991ef844db93d25df41c161b"
     },
     {
       "path": "sdk/ontology/actions/submitTradeOrder.ts",
-      "sha256": "778eade6b9c35f5b3d06b41db91c99f40b677b4bcd7fe496cf45379666ad57fe"
+      "sha256": "32926275eada1dd0dbcdda850681fe6add26fae6b2808cf3ea092674d8d90749"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "11886a5e3ba05d77b876292843a7c941cb3be7af9c75f619e934bb300c7b19ea"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "cad4f54adc84ecf4fb3c2d24a5ceeded3d76929a5eac6f739e555fcd12d4f06f"
+      "sha256": "e591bd2a8048b43d79b0da936eea5098c8bd18e7a461793b125e022d03222d96"
     },
     {
       "path": "sdk/ontology/objects/CrudeOilPosition.ts",
-      "sha256": "4a56b6df564852876642c532cc04f0dd74eaba655e6af6ddcee15daa7af33592"
+      "sha256": "11b9def3d24e8713f9cd8d7d7f5371e95c80c4b97ce145fe70750f9b8bdb2707"
     },
     {
       "path": "sdk/ontology/objects/PipelineLogistics.ts",
-      "sha256": "f8c504c9835896446eea3736b7ca941459077a8f2eff34fe3eac843cb8848a85"
+      "sha256": "de92620351aed163bba1b8d1113ba1a8883b387b2831414d20d2827f5c1a1861"
     },
     {
       "path": "sdk/ontology/objects/RefinerySchedule.ts",
-      "sha256": "c2e675a78e70da24caab8245c37e8b94d4a822745ae48c1fd2ae10916da92ca9"
+      "sha256": "051eed553d76020a94238edceb5ee7a961b2c3802b4e13f7f64671e07e91fe99"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "04c3d6712c389130a55657102e8f430478686cc58b46fd945718466c4bdb3986"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a9dc2ff3eeead908cec32040f48abd6a1e49b99f759ac5b633b11267d0df33aa"
     },
     {
       "path": "sdk/ontology/objects/SettlementRecord.ts",
-      "sha256": "cb063c948c818a9e05b3e86c3a8542e2c647db9b46c05a7b98f6e2878f4f898e"
+      "sha256": "9fcdfa019a37f933db6e11a44ed9f4451951dca4a73349c89110cbce86fe8049"
     },
     {
       "path": "sdk/ontology/objects/TradeOrder.ts",
-      "sha256": "65f2238f85a8d48a15f17fd7103ffd55c5405285ddc7e116fdcd3963b814cd49"
+      "sha256": "57ae4eecd0dbea1b6480a110802aedf4f0c551e4ad43f2ed7a26ea791665adda"
     },
     {
       "path": "sdk/ontology/queries.ts",

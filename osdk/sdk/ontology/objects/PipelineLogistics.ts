@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RefinerySchedule } from './RefinerySchedule.js';
-import type { TradeOrder } from './TradeOrder.js';
+import type { CrudeOilPosition } from './CrudeOilPosition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,35 @@ import type {
 
 export namespace PipelineLogistics {
   export type PropertyKeys =
-    | 'capacityBarrelsPerDay'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentFlowRate'
+    | 'distanceKm'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOperational'
-    | 'lastInspection'
-    | 'segmentName'
+    | 'lastInspectedAt'
+    | 'ontologyVerificationState'
+    | 'originTerminal'
+    | 'repositoryAnchorId'
+    | 'segmentCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orderRecord: $SingleLinkAccessor<TradeOrder>;
-    readonly refinerySchedules: RefinerySchedule.ObjectSet;
+    readonly deliveredPositions: CrudeOilPosition.ObjectSet;
+    readonly servingRefineries: $SingleLinkAccessor<RefinerySchedule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityBarrelsPerDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityBarrelsPerDay: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +59,12 @@ export namespace PipelineLogistics {
      *   display name: 'CurrentFlowRate'
      */
     readonly currentFlowRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DistanceKm'
+     */
+    readonly distanceKm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +98,33 @@ export namespace PipelineLogistics {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'LastInspectedAt'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SegmentName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly segmentName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OriginTerminal'
+     */
+    readonly originTerminal: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SegmentCode'
+     */
+    readonly segmentCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface PipelineLogistics extends $ObjectTypeDefinition {
     strictProps: PipelineLogistics.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipelineLogistics';
-    description: 'Tracks pipeline transport segments used to move crude oil between production fields and refineries.';
+    description: 'A pipeline segment record tracking crude oil movement between refineries and terminals.';
     displayName: 'Pipeline Logistics';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface PipelineLogistics extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orderRecord: $ObjectMetadata.Link<TradeOrder, false>;
-      refinerySchedules: $ObjectMetadata.Link<RefinerySchedule, true>;
+      deliveredPositions: $ObjectMetadata.Link<CrudeOilPosition, true>;
+      servingRefineries: $ObjectMetadata.Link<RefinerySchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +192,9 @@ export interface PipelineLogistics extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityBarrelsPerDay'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityBarrelsPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +207,12 @@ export interface PipelineLogistics extends $ObjectTypeDefinition {
        *   display name: 'CurrentFlowRate'
        */
       currentFlowRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DistanceKm'
+       */
+      distanceKm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +246,33 @@ export interface PipelineLogistics extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'LastInspectedAt'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SegmentName'
+       *   display name: 'OntologyVerificationState'
        */
-      segmentName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OriginTerminal'
+       */
+      originTerminal: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SegmentCode'
+       */
+      segmentCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CrudeOilPosition } from './CrudeOilPosition.js';
-import type { PipelineLogistics } from './PipelineLogistics.js';
+import type { SettlementRecord } from './SettlementRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,42 @@ import type {
 
 export namespace TradeOrder {
   export type PropertyKeys =
+    | 'barrelCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExecuted'
-    | 'limitPrice'
-    | 'orderSide'
-    | 'quantityBarrels'
+    | 'ontologyVerificationState'
+    | 'orderReference'
+    | 'pricePerBarrel'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pipelineRecords: PipelineLogistics.ObjectSet;
-    readonly positionRecords: CrudeOilPosition.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly positions: CrudeOilPosition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly settlementRecords: $SingleLinkAccessor<SettlementRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BarrelCount'
+     */
+    readonly barrelCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +89,33 @@ export namespace TradeOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsExecuted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isExecuted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LimitPrice'
+     *   display name: 'OrderReference'
      */
-    readonly limitPrice: $PropType['double'] | undefined;
+    readonly orderReference: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderSide'
+     *   display name: 'PricePerBarrel'
      */
-    readonly orderSide: $PropType['string'] | undefined;
+    readonly pricePerBarrel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityBarrels'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantityBarrels: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +164,7 @@ export interface TradeOrder extends $ObjectTypeDefinition {
     strictProps: TradeOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TradeOrder';
-    description: 'An order placed on the Murakumo exchange for crude oil or refined product, tracking lifecycle from submission to execution.';
+    description: 'A crude oil trade order submitted through the Itonami trading desk, tracking execution state and pricing.';
     displayName: 'Trade Order';
     icon: {
       type: 'blueprint';
@@ -148,19 +173,33 @@ export interface TradeOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipelineRecords: $ObjectMetadata.Link<PipelineLogistics, true>;
-      positionRecords: $ObjectMetadata.Link<CrudeOilPosition, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      positions: $ObjectMetadata.Link<CrudeOilPosition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      settlementRecords: $ObjectMetadata.Link<SettlementRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BarrelCount'
+       */
+      barrelCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +233,33 @@ export interface TradeOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExecuted'
+       *   display name: 'OntologyVerificationState'
        */
-      isExecuted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LimitPrice'
+       *   display name: 'OrderReference'
        */
-      limitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      orderReference: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderSide'
+       *   display name: 'PricePerBarrel'
        */
-      orderSide: $PropertyDef<'string', 'nullable', 'single'>;
+      pricePerBarrel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityBarrels'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantityBarrels: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
