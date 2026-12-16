@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TradeOrder } from './TradeOrder.js';
-import type { SettlementRecord } from './SettlementRecord.js';
-import type { RefinerySchedule } from './RefinerySchedule.js';
+import type { PipelineLogistics } from './PipelineLogistics.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,38 +18,53 @@ import type {
 
 export namespace CrudeOilPosition {
   export type PropertyKeys =
-    | 'acquisitionDate'
+    | 'averageCostPerBarrel'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crudeGrade'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradeCode'
-    | 'isHedged'
-    | 'unitCostPerBarrel'
+    | 'isClosed'
+    | 'netBarrels'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'positionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'volumeBarrels';
+    | 'validationDigest';
 
   export interface Links {
-    readonly orderRecord: $SingleLinkAccessor<TradeOrder>;
-    readonly refineryScheduleRecord: $SingleLinkAccessor<RefinerySchedule>;
-    readonly settlementRecords: SettlementRecord.ObjectSet;
+    readonly originatingSegments: $SingleLinkAccessor<PipelineLogistics>;
+    readonly sourceOrders: $SingleLinkAccessor<TradeOrder>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcquisitionDate'
+     *   display name: 'AverageCostPerBarrel'
      */
-    readonly acquisitionDate: $PropType['timestamp'] | undefined;
+    readonly averageCostPerBarrel: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrudeGrade'
+     */
+    readonly crudeGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +92,39 @@ export namespace CrudeOilPosition {
     /**
      *   property status: active
      *
-     *   display name: 'GradeCode'
+     *   display name: 'IsClosed'
      */
-    readonly gradeCode: $PropType['string'] | undefined;
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsHedged'
+     *   display name: 'NetBarrels'
      */
-    readonly isHedged: $PropType['boolean'] | undefined;
+    readonly netBarrels: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCostPerBarrel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly unitCostPerBarrel: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PositionCode'
+     */
+    readonly positionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +137,6 @@ export namespace CrudeOilPosition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VolumeBarrels'
-     */
-    readonly volumeBarrels: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +167,7 @@ export interface CrudeOilPosition extends $ObjectTypeDefinition {
     strictProps: CrudeOilPosition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrudeOilPosition';
-    description: 'Represents a held crude oil position in the Murakumo trading book, tracking volume, grade, and delivery window.';
+    description: 'An open or closed position in crude oil futures or physical delivery contracts.';
     displayName: 'Crude Oil Position';
     icon: {
       type: 'blueprint';
@@ -150,15 +176,14 @@ export interface CrudeOilPosition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orderRecord: $ObjectMetadata.Link<TradeOrder, false>;
-      refineryScheduleRecord: $ObjectMetadata.Link<RefinerySchedule, false>;
-      settlementRecords: $ObjectMetadata.Link<SettlementRecord, true>;
+      originatingSegments: $ObjectMetadata.Link<PipelineLogistics, false>;
+      sourceOrders: $ObjectMetadata.Link<TradeOrder, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +192,27 @@ export interface CrudeOilPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcquisitionDate'
+       *   display name: 'AverageCostPerBarrel'
        */
-      acquisitionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      averageCostPerBarrel: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrudeGrade'
+       */
+      crudeGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +240,39 @@ export interface CrudeOilPosition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradeCode'
+       *   display name: 'IsClosed'
        */
-      gradeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHedged'
+       *   display name: 'NetBarrels'
        */
-      isHedged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      netBarrels: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCostPerBarrel'
+       *   display name: 'OntologyVerificationState'
        */
-      unitCostPerBarrel: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PositionCode'
+       */
+      positionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +285,6 @@ export interface CrudeOilPosition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VolumeBarrels'
-       */
-      volumeBarrels: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CrudeOilPosition';
     status: 'ACTIVE';

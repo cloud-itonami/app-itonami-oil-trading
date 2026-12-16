@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileSettlement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    counterpartyCode: {
+      displayName: 'CounterpartyCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    deliveryPort: {
-      displayName: 'DeliveryPort';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +59,41 @@ export namespace reconcileSettlement {
       nullable: true;
       type: 'boolean';
     };
-    settledAt: {
-      displayName: 'SettledAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    settlementAmount: {
-      displayName: 'SettlementAmount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settledAmountUsd: {
+      displayName: 'SettledAmountUsd';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    settledAt: {
+      displayName: 'SettledAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    settledBarrels: {
+      displayName: 'SettledBarrels';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    settlementReference: {
+      displayName: 'SettlementReference';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +110,14 @@ export namespace reconcileSettlement {
   };
 
   /**
-   * Reconciles a settlement record against counterparty statements and marks it as reconciled.
+   * Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deliveryPort: ActionParam.PrimitiveType<'string'>;
+    readonly counterpartyCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +129,17 @@ export namespace reconcileSettlement {
 
     readonly isReconciled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly settledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly settlementAmount: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledAmountUsd: ActionParam.PrimitiveType<'double'>;
+
+    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly settledBarrels: ActionParam.PrimitiveType<'integer'>;
+
+    readonly settlementReference: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace reconcileSettlement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reconciles a settlement record against counterparty statements and marks it as reconciled.
+     * Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileSettlement.Params,
@@ -124,28 +164,33 @@ export namespace reconcileSettlement {
 }
 
 /**
- * Reconciles a settlement record against counterparty statements and marks it as reconciled.
+ * Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [counterpartyCode]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deliveryPort
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isReconciled]
- * @param {ActionParam.PrimitiveType<"timestamp">} settledAt
- * @param {ActionParam.PrimitiveType<"double">} settlementAmount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} settledAmountUsd
+ * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
+ * @param {ActionParam.PrimitiveType<"integer">} settledBarrels
+ * @param {ActionParam.PrimitiveType<"string">} settlementReference
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reconcileSettlement extends ActionDefinition<reconcileSettlement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileSettlement';
-    description: 'Reconciles a settlement record against counterparty statements and marks it as reconciled.';
+    description: 'Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched.';
     displayName: 'Reconcile Settlement';
     modifiedEntities: {
       SettlementRecord: {

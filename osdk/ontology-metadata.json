@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-refinery-schedule": {
       "apiName": "activate-refinery-schedule",
-      "description": "Activates a refinery processing schedule for the defined time window.",
+      "description": "Activates a refinery processing schedule, setting isActive to true and validating throughput capacity.",
       "displayName": "Activate Refinery Schedule",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,6 +27,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
+          "required": false,
+          "typeClasses": []
+        },
+        "effectiveTo": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveTo",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -109,30 +136,30 @@
           "required": false,
           "typeClasses": []
         },
-        "refineryName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RefineryName",
-          "required": true,
-          "typeClasses": []
-        },
-        "scheduleEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ScheduleEnd",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "scheduleStart": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ScheduleStart",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduleCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScheduleCode",
           "required": true,
           "typeClasses": []
         },
@@ -162,6 +189,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "yieldRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "YieldRate",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-refinery-schedule",
@@ -169,7 +205,7 @@
     },
     "execute-trade-order": {
       "apiName": "execute-trade-order",
-      "description": "Marks a submitted trade order as fully executed and triggers position creation.",
+      "description": "Executes a validated trade order, transitioning status from PENDING to EXECUTING or FILLED.",
       "displayName": "Execute Trade Order",
       "operations": [
         {
@@ -178,6 +214,24 @@
         }
       ],
       "parameters": {
+        "barrelCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BarrelCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,40 +321,49 @@
             }
           }
         },
-        "isExecuted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExecuted",
-          "required": false,
-          "typeClasses": []
-        },
-        "limitPrice": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LimitPrice",
-          "required": true,
-          "typeClasses": []
-        },
-        "orderSide": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderSide",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "orderReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderReference",
           "required": true,
           "typeClasses": []
         },
-        "quantityBarrels": {
+        "pricePerBarrel": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "QuantityBarrels",
+          "displayName": "PricePerBarrel",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -336,7 +399,7 @@
     },
     "inspect-pipeline-segment": {
       "apiName": "inspect-pipeline-segment",
-      "description": "Records a pipeline integrity inspection and updates the last inspection timestamp.",
+      "description": "Performs an integrity inspection on a pipeline segment, updating lastInspectedAt and isOperational status.",
       "displayName": "Inspect Pipeline Segment",
       "operations": [
         {
@@ -345,13 +408,13 @@
         }
       ],
       "parameters": {
-        "capacityBarrelsPerDay": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapacityBarrelsPerDay",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,6 +432,15 @@
           },
           "description": "",
           "displayName": "CurrentFlowRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "distanceKm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DistanceKm",
           "required": true,
           "typeClasses": []
         },
@@ -461,21 +533,48 @@
           "required": false,
           "typeClasses": []
         },
-        "lastInspection": {
+        "lastInspectedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastInspection",
+          "displayName": "LastInspectedAt",
           "required": false,
           "typeClasses": []
         },
-        "segmentName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SegmentName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originTerminal": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginTerminal",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "segmentCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SegmentCode",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +602,7 @@
     },
     "reconcile-settlement": {
       "apiName": "reconcile-settlement",
-      "description": "Reconciles a settlement record against counterparty statements and marks it as reconciled.",
+      "description": "Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched.",
       "displayName": "Reconcile Settlement",
       "operations": [
         {
@@ -512,21 +611,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "counterpartyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CounterpartyCode",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deliveryPort": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeliveryPort",
           "required": true,
           "typeClasses": []
         },
@@ -619,21 +727,57 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settledAmountUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SettledAmountUsd",
+          "required": true,
+          "typeClasses": []
+        },
         "settledAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "SettledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "settledBarrels": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SettledBarrels",
           "required": true,
           "typeClasses": []
         },
-        "settlementAmount": {
+        "settlementReference": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SettlementAmount",
+          "displayName": "SettlementReference",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +805,7 @@
     },
     "submit-trade-order": {
       "apiName": "submit-trade-order",
-      "description": "Submits a new trade order to the Murakumo exchange with specified quantity, side, and limit price.",
+      "description": "Submits a new crude oil trade order with validation digest binding and egress posture check.",
       "displayName": "Submit Trade Order",
       "operations": [
         {
@@ -670,6 +814,24 @@
         }
       ],
       "parameters": {
+        "barrelCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BarrelCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,40 +921,49 @@
             }
           }
         },
-        "isExecuted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExecuted",
-          "required": false,
-          "typeClasses": []
-        },
-        "limitPrice": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "LimitPrice",
-          "required": true,
-          "typeClasses": []
-        },
-        "orderSide": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrderSide",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "orderReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrderReference",
           "required": true,
           "typeClasses": []
         },
-        "quantityBarrels": {
+        "pricePerBarrel": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "QuantityBarrels",
+          "displayName": "PricePerBarrel",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -829,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-oil-trading under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CrudeOilPosition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,29 +1111,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "orderRecord",
+          "apiName": "sourceOrders",
           "cardinality": "ONE",
-          "displayName": "orderRecord",
+          "displayName": "sourceOrders",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeOrder.order-position.CrudeOilPosition",
+          "linkTypeRid": "ri.TradeOrder.trade-order-position.CrudeOilPosition",
           "objectTypeApiName": "TradeOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "settlementRecords",
-          "cardinality": "MANY",
-          "displayName": "settlementRecords",
-          "linkTypeRid": "ri.CrudeOilPosition.position-settlement.SettlementRecord",
-          "objectTypeApiName": "SettlementRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "refineryScheduleRecord",
+          "apiName": "originatingSegments",
           "cardinality": "ONE",
-          "displayName": "refineryScheduleRecord",
+          "displayName": "originatingSegments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RefinerySchedule.refinery-position.CrudeOilPosition",
-          "objectTypeApiName": "RefinerySchedule",
+          "linkTypeRid": "ri.PipelineLogistics.pipeline-position-delivery.CrudeOilPosition",
+          "objectTypeApiName": "PipelineLogistics",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1133,7 @@
         "aliases": [],
         "apiName": "CrudeOilPosition",
         "datasources": [],
-        "description": "Represents a held crude oil position in the Murakumo trading book, tracking volume, grade, and delivery window.",
+        "description": "An open or closed position in crude oil futures or physical delivery contracts.",
         "displayName": "Crude Oil Position",
         "icon": {
           "color": "#2D72D2",
@@ -988,12 +1143,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acquisitionDate": {
+          "averageCostPerBarrel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "AcquisitionDate",
-            "rid": "ri.CrudeOilPosition.acquisitionDate",
+            "displayName": "AverageCostPerBarrel",
+            "rid": "ri.CrudeOilPosition.averageCostPerBarrel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CrudeOilPosition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1006,6 +1173,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CrudeOilPosition.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crudeGrade": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrudeGrade",
+            "rid": "ri.CrudeOilPosition.crudeGrade",
             "status": {
               "type": "active"
             },
@@ -1060,36 +1239,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gradeCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GradeCode",
-            "rid": "ri.CrudeOilPosition.gradeCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isHedged": {
+          "isClosed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsHedged",
-            "rid": "ri.CrudeOilPosition.isHedged",
+            "displayName": "IsClosed",
+            "rid": "ri.CrudeOilPosition.isClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitCostPerBarrel": {
+          "netBarrels": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "UnitCostPerBarrel",
-            "rid": "ri.CrudeOilPosition.unitCostPerBarrel",
+            "displayName": "NetBarrels",
+            "rid": "ri.CrudeOilPosition.netBarrels",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CrudeOilPosition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.CrudeOilPosition.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "positionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PositionCode",
+            "rid": "ri.CrudeOilPosition.positionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CrudeOilPosition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1119,18 +1334,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "volumeBarrels": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VolumeBarrels",
-            "rid": "ri.CrudeOilPosition.volumeBarrels",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CrudeOilPosition",
@@ -1142,7 +1345,7 @@
     "PipelineLogistics": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,20 +1354,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "refinerySchedules",
-          "cardinality": "MANY",
-          "displayName": "refinerySchedules",
-          "linkTypeRid": "ri.PipelineLogistics.pipeline-refinery.RefinerySchedule",
+          "apiName": "servingRefineries",
+          "cardinality": "ONE",
+          "displayName": "servingRefineries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RefinerySchedule.refinery-pipeline-segment.PipelineLogistics",
           "objectTypeApiName": "RefinerySchedule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "orderRecord",
-          "cardinality": "ONE",
-          "displayName": "orderRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TradeOrder.order-pipeline.PipelineLogistics",
-          "objectTypeApiName": "TradeOrder",
+          "apiName": "deliveredPositions",
+          "cardinality": "MANY",
+          "displayName": "deliveredPositions",
+          "linkTypeRid": "ri.PipelineLogistics.pipeline-position-delivery.CrudeOilPosition",
+          "objectTypeApiName": "CrudeOilPosition",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1375,7 @@
         "aliases": [],
         "apiName": "PipelineLogistics",
         "datasources": [],
-        "description": "Tracks pipeline transport segments used to move crude oil between production fields and refineries.",
+        "description": "A pipeline segment record tracking crude oil movement between refineries and terminals.",
         "displayName": "Pipeline Logistics",
         "icon": {
           "color": "#2D72D2",
@@ -1182,12 +1385,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityBarrelsPerDay": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapacityBarrelsPerDay",
-            "rid": "ri.PipelineLogistics.capacityBarrelsPerDay",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipelineLogistics.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1212,6 +1415,18 @@
             },
             "displayName": "CurrentFlowRate",
             "rid": "ri.PipelineLogistics.currentFlowRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "distanceKm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DistanceKm",
+            "rid": "ri.PipelineLogistics.distanceKm",
             "status": {
               "type": "active"
             },
@@ -1278,24 +1493,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspection": {
+          "lastInspectedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspection",
-            "rid": "ri.PipelineLogistics.lastInspection",
+            "displayName": "LastInspectedAt",
+            "rid": "ri.PipelineLogistics.lastInspectedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "segmentName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SegmentName",
-            "rid": "ri.PipelineLogistics.segmentName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipelineLogistics.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originTerminal": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginTerminal",
+            "rid": "ri.PipelineLogistics.originTerminal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipelineLogistics.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segmentCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SegmentCode",
+            "rid": "ri.PipelineLogistics.segmentCode",
             "status": {
               "type": "active"
             },
@@ -1336,7 +1587,7 @@
     "RefinerySchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1345,20 +1596,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "pipelineRecord",
-          "cardinality": "ONE",
-          "displayName": "pipelineRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PipelineLogistics.pipeline-refinery.RefinerySchedule",
+          "apiName": "pipelineSegments",
+          "cardinality": "MANY",
+          "displayName": "pipelineSegments",
+          "linkTypeRid": "ri.RefinerySchedule.refinery-pipeline-segment.PipelineLogistics",
           "objectTypeApiName": "PipelineLogistics",
           "status": "ACTIVE"
         },
         {
-          "apiName": "positionRecords",
+          "apiName": "settlementRecords",
           "cardinality": "MANY",
-          "displayName": "positionRecords",
-          "linkTypeRid": "ri.RefinerySchedule.refinery-position.CrudeOilPosition",
-          "objectTypeApiName": "CrudeOilPosition",
+          "displayName": "settlementRecords",
+          "linkTypeRid": "ri.RefinerySchedule.refinery-settlement.SettlementRecord",
+          "objectTypeApiName": "SettlementRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1366,7 +1616,7 @@
         "aliases": [],
         "apiName": "RefinerySchedule",
         "datasources": [],
-        "description": "A production and processing schedule for a refinery, mapping crude feedstock to refined output windows.",
+        "description": "A refinery processing schedule defining throughput windows and product yield targets.",
         "displayName": "Refinery Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1376,12 +1626,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RefinerySchedule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.RefinerySchedule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveFrom",
+            "rid": "ri.RefinerySchedule.effectiveFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveTo": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveTo",
+            "rid": "ri.RefinerySchedule.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1448,36 +1734,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "refineryName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RefineryName",
-            "rid": "ri.RefinerySchedule.refineryName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RefinerySchedule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scheduleEnd": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ScheduleEnd",
-            "rid": "ri.RefinerySchedule.scheduleEnd",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RefinerySchedule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scheduleStart": {
+          "scheduleCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ScheduleStart",
-            "rid": "ri.RefinerySchedule.scheduleStart",
+            "displayName": "ScheduleCode",
+            "rid": "ri.RefinerySchedule.scheduleCode",
             "status": {
               "type": "active"
             },
@@ -1519,6 +1805,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "yieldRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "YieldRate",
+            "rid": "ri.RefinerySchedule.yieldRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RefinerySchedule",
@@ -1530,7 +1828,7 @@
     "SettlementRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1539,12 +1837,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "positionRecord",
+          "apiName": "tradeOrders",
+          "cardinality": "MANY",
+          "displayName": "tradeOrders",
+          "linkTypeRid": "ri.SettlementRecord.settlement-trade-order.TradeOrder",
+          "objectTypeApiName": "TradeOrder",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "schedulingRefineries",
           "cardinality": "ONE",
-          "displayName": "positionRecord",
+          "displayName": "schedulingRefineries",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CrudeOilPosition.position-settlement.SettlementRecord",
-          "objectTypeApiName": "CrudeOilPosition",
+          "linkTypeRid": "ri.RefinerySchedule.refinery-settlement.SettlementRecord",
+          "objectTypeApiName": "RefinerySchedule",
           "status": "ACTIVE"
         }
       ],
@@ -1552,7 +1858,7 @@
         "aliases": [],
         "apiName": "SettlementRecord",
         "datasources": [],
-        "description": "A financial settlement record tied to a completed trade, capturing cash flows and delivery confirmations.",
+        "description": "A financial settlement record reconciling trade orders against delivered volumes and pricing.",
         "displayName": "Settlement Record",
         "icon": {
           "color": "#2D72D2",
@@ -1562,24 +1868,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SettlementRecord.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SettlementRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deliveryPort": {
+          "counterpartyCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeliveryPort",
-            "rid": "ri.SettlementRecord.deliveryPort",
+            "displayName": "CounterpartyCode",
+            "rid": "ri.SettlementRecord.counterpartyCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SettlementRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1646,6 +1964,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SettlementRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SettlementRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settledAmountUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SettledAmountUsd",
+            "rid": "ri.SettlementRecord.settledAmountUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "settledAt": {
             "dataType": {
               "type": "timestamp"
@@ -1658,12 +2012,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "settlementAmount": {
+          "settledBarrels": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "SettlementAmount",
-            "rid": "ri.SettlementRecord.settlementAmount",
+            "displayName": "SettledBarrels",
+            "rid": "ri.SettlementRecord.settledBarrels",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SettlementReference",
+            "rid": "ri.SettlementRecord.settlementReference",
             "status": {
               "type": "active"
             },
@@ -1704,7 +2070,7 @@
     "TradeOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1713,19 +2079,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "positionRecords",
+          "apiName": "positions",
           "cardinality": "MANY",
-          "displayName": "positionRecords",
-          "linkTypeRid": "ri.TradeOrder.order-position.CrudeOilPosition",
+          "displayName": "positions",
+          "linkTypeRid": "ri.TradeOrder.trade-order-position.CrudeOilPosition",
           "objectTypeApiName": "CrudeOilPosition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pipelineRecords",
-          "cardinality": "MANY",
-          "displayName": "pipelineRecords",
-          "linkTypeRid": "ri.TradeOrder.order-pipeline.PipelineLogistics",
-          "objectTypeApiName": "PipelineLogistics",
+          "apiName": "settlementRecords",
+          "cardinality": "ONE",
+          "displayName": "settlementRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SettlementRecord.settlement-trade-order.TradeOrder",
+          "objectTypeApiName": "SettlementRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-trading-itonami-to-repository-anchor.TradeOrder",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-trading-itonami-to-canonical-parent.TradeOrder",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1733,7 +2118,7 @@
         "aliases": [],
         "apiName": "TradeOrder",
         "datasources": [],
-        "description": "An order placed on the Murakumo exchange for crude oil or refined product, tracking lifecycle from submission to execution.",
+        "description": "A crude oil trade order submitted through the Itonami trading desk, tracking execution state and pricing.",
         "displayName": "Trade Order",
         "icon": {
           "color": "#2D72D2",
@@ -1743,6 +2128,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "barrelCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BarrelCount",
+            "rid": "ri.TradeOrder.barrelCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TradeOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1803,48 +2212,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isExecuted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsExecuted",
-            "rid": "ri.TradeOrder.isExecuted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "limitPrice": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "LimitPrice",
-            "rid": "ri.TradeOrder.limitPrice",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "orderSide": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrderSide",
-            "rid": "ri.TradeOrder.orderSide",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TradeOrder.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quantityBarrels": {
+          "orderReference": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "QuantityBarrels",
-            "rid": "ri.TradeOrder.quantityBarrels",
+            "displayName": "OrderReference",
+            "rid": "ri.TradeOrder.orderReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pricePerBarrel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PricePerBarrel",
+            "rid": "ri.TradeOrder.pricePerBarrel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TradeOrder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.TradeOrder.status",
             "status": {
               "type": "active"
             },
@@ -1893,54 +2314,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilTradingItonamiGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "oilTradingItonamiGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.oil-trading-itonami-to-repository-anchor.TradeOrder",
+          "objectTypeApiName": "TradeOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "oilTradingItonamiDomainItems",
+          "cardinality": "MANY",
+          "displayName": "oilTradingItonamiDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.oil-trading-itonami-to-canonical-parent.TradeOrder",
+          "objectTypeApiName": "TradeOrder",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOilTrading",
-    "description": "Domain ontology for oil trading operations covering crude oil positions, trade orders, pipeline logistics, and settlement within the Murakumo trading platform.",
-    "displayName": "Murakumo Oil Trading Ontology",
+    "description": "Governed ontology for crude oil trade order lifecycle, refinery scheduling, pipeline logistics, and settlement reconciliation within the Itonami energy trading platform.",
+    "displayName": "Itonami Oil Trading Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-oil-trading-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.oiltradingmurakumo.ontology
+(ontology cloud.itonami.oiltradingitonami.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-oil-trading")
-  (:iri-base "https://itonami.cloud/ns/oil-trading-murakumo#")
+  (:iri-base "https://itonami.cloud/ns/oil-trading-itonami#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :oil-trading-murakumo/CrudeOilPosition
+  (class :oil-trading-itonami/TradeOrder
     (:extends [:kotoba/Resource])
-    (:implements [:oil-trading-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-trading-murakumo/entityId)
-    (:required [:oil-trading-murakumo/entityId :oil-trading-murakumo/gradeCode :oil-trading-murakumo/volumeBarrels :oil-trading-murakumo/acquisitionDate :oil-trading-murakumo/isHedged :oil-trading-murakumo/unitCostPerBarrel])
-    (:invariant "A TradeOrder must transition through SUBMITTED -> EXECUTED -> SETTLED in strict sequence; no backward transitions are permitted.")
-    (:meaning "Governs the state transitions of a trade order from submission through execution to settlement."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-trading-itonami/entityId)
+    (:required [:oil-trading-itonami/entityId :oil-trading-itonami/orderReference :oil-trading-itonami/barrelCount :oil-trading-itonami/pricePerBarrel :oil-trading-itonami/submittedAt :oil-trading-itonami/status])
+    (:invariant "A TradeOrder must have a valid validationDigest before executionMode can transition to VALIDATE_AND_EXECUTE.")
+    (:meaning "governs the state machine of trade order transitions from submission through execution to settlement"))
 
-  (class :oil-trading-murakumo/TradeOrder
+  (class :oil-trading-itonami/CrudeOilPosition
     (:extends [:kotoba/Resource])
-    (:implements [:oil-trading-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-trading-murakumo/entityId)
-    (:required [:oil-trading-murakumo/entityId :oil-trading-murakumo/orderSide :oil-trading-murakumo/quantityBarrels :oil-trading-murakumo/limitPrice :oil-trading-murakumo/submittedAt :oil-trading-murakumo/isExecuted])
-    (:invariant "The unitCostPerBarrel of a CrudeOilPosition must always be greater than zero, and if isHedged is true then a corresponding hedge instrument")
-    (:meaning "Ensures that crude oil positions maintain accurate cost basis and hedge coverage."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-trading-itonami/entityId)
+    (:required [:oil-trading-itonami/entityId :oil-trading-itonami/positionCode :oil-trading-itonami/netBarrels :oil-trading-itonami/averageCostPerBarrel :oil-trading-itonami/isClosed :oil-trading-itonami/openedAt :oil-trading-itonami/crudeGrade])
+    (:invariant "egressPermitted must be true before any cross-boundary data flow is authorized.")
+    (:meaning "enforces Green-Cross ADR-2608130100 egress policy across all governed artifacts"))
 
-  (class :oil-trading-murakumo/PipelineLogistics
+  (class :oil-trading-itonami/RefinerySchedule
     (:extends [:kotoba/Resource])
-    (:implements [:oil-trading-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-trading-murakumo/entityId)
-    (:required [:oil-trading-murakumo/entityId :oil-trading-murakumo/segmentName :oil-trading-murakumo/capacityBarrelsPerDay :oil-trading-murakumo/currentFlowRate :oil-trading-murakumo/lastInspection :oil-trading-murakumo/isOperational])
-    (:invariant "The currentFlowRate of a PipelineLogistics segment must never exceed its capacityBarrelsPerDay, and isOperational must be true before any fl")
-    (:meaning "Enforces physical throughput limits on pipeline logistics segments."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-trading-itonami/entityId)
+    (:required [:oil-trading-itonami/entityId :oil-trading-itonami/scheduleCode :oil-trading-itonami/throughputCapacity :oil-trading-itonami/yieldRate :oil-trading-itonami/isActive :oil-trading-itonami/effectiveFrom :oil-trading-itonami/effectiveTo])
+    (:invariant "throughputCapacity must be greater than zero and less than or equal to the maximum rated capacity.")
+    (:meaning "ensures refinery schedules do not exceed physical processing limits"))
 
-  (class :oil-trading-murakumo/SettlementRecord
+  (class :oil-trading-itonami/PipelineLogistics
     (:extends [:kotoba/Resource])
-    (:implements [:oil-trading-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-trading-murakumo/entityId)
-    (:required [:oil-trading-murakumo/entityId :oil-trading-murakumo/settlementAmount :oil-trading-murakumo/deliveryPort :oil-trading-murakumo/settledAt :oil-trading-murakumo/isReconciled])
-    (:invariant "A RefinerySchedule must have scheduleStart strictly before scheduleEnd, and isActive must be true only when the current time falls within th")
-    (:meaning "Defines valid processing windows for refinery operations."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-trading-itonami/entityId)
+    (:required [:oil-trading-itonami/entityId :oil-trading-itonami/segmentCode :oil-trading-itonami/distanceKm :oil-trading-itonami/currentFlowRate :oil-trading-itonami/isOperational :oil-trading-itonami/lastInspectedAt :oil-trading-itonami/originTerminal])
+    (:invariant "isReconciled can only be true when settledBarrels matches the sum of linked TradeOrder barrelCounts.")
+    (:meaning "validates that settled volumes and amounts match trade order terms"))
 
-  (class :oil-trading-murakumo/RefinerySchedule
+  (class :oil-trading-itonami/SettlementRecord
     (:extends [:kotoba/Resource])
-    (:implements [:oil-trading-murakumo/DomainGovernedArtifact])
-    (:primary-key :oil-trading-murakumo/entityId)
-    (:required [:oil-trading-murakumo/entityId :oil-trading-murakumo/refineryName :oil-trading-murakumo/throughputCapacity :oil-trading-murakumo/scheduleStart :oil-trading-murakumo/scheduleEnd :oil-trading-murakumo/isActive])
-    (:invariant "A SettlementRecord cannot have isReconciled set to true unless settledAt is non-null and the settlementAmount is non-zero.")
-    (:meaning "Guards the reconciliation process for financial settlements."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :oil-trading-itonami/entityId)
+    (:required [:oil-trading-itonami/entityId :oil-trading-itonami/settlementReference :oil-trading-itonami/settledBarrels :oil-trading-itonami/settledAmountUsd :oil-trading-itonami/isReconciled :oil-trading-itonami/settledAt :oil-trading-itonami/counterpartyCode])
+    (:invariant "isOperational must be true before any new flow allocation is permitted on a segment.")
+    (:meaning "tracks the operational readiness of pipeline segments for crude oil transport"))
 
-  (relation :oil-trading-murakumo/orderPosition
-    (:from :oil-trading-murakumo/TradeOrder)
-    (:to :oil-trading-murakumo/CrudeOilPosition)
-    (:foreign-key :oil-trading-murakumo/entityId))
+  (relation :oil-trading-itonami/tradeOrderPosition
+    (:from :oil-trading-itonami/TradeOrder)
+    (:to :oil-trading-itonami/CrudeOilPosition)
+    (:foreign-key :oil-trading-itonami/entityId))
 
-  (relation :oil-trading-murakumo/positionSettlement
-    (:from :oil-trading-murakumo/CrudeOilPosition)
-    (:to :oil-trading-murakumo/SettlementRecord)
-    (:foreign-key :oil-trading-murakumo/entityId))
+  (relation :oil-trading-itonami/refineryPipelineSegment
+    (:from :oil-trading-itonami/RefinerySchedule)
+    (:to :oil-trading-itonami/PipelineLogistics)
+    (:foreign-key :oil-trading-itonami/entityId))
 
-  (relation :oil-trading-murakumo/pipelineRefinery
-    (:from :oil-trading-murakumo/PipelineLogistics)
-    (:to :oil-trading-murakumo/RefinerySchedule)
-    (:foreign-key :oil-trading-murakumo/entityId))
+  (relation :oil-trading-itonami/settlementTradeOrder
+    (:from :oil-trading-itonami/SettlementRecord)
+    (:to :oil-trading-itonami/TradeOrder)
+    (:foreign-key :oil-trading-itonami/entityId))
 
-  (relation :oil-trading-murakumo/orderPipeline
-    (:from :oil-trading-murakumo/TradeOrder)
-    (:to :oil-trading-murakumo/PipelineLogistics)
-    (:foreign-key :oil-trading-murakumo/entityId))
+  (relation :oil-trading-itonami/pipelinePositionDelivery
+    (:from :oil-trading-itonami/PipelineLogistics)
+    (:to :oil-trading-itonami/CrudeOilPosition)
+    (:foreign-key :oil-trading-itonami/entityId))
 
-  (relation :oil-trading-murakumo/refineryPosition
-    (:from :oil-trading-murakumo/RefinerySchedule)
-    (:to :oil-trading-murakumo/CrudeOilPosition)
-    (:foreign-key :oil-trading-murakumo/entityId))
+  (relation :oil-trading-itonami/refinerySettlement
+    (:from :oil-trading-itonami/RefinerySchedule)
+    (:to :oil-trading-itonami/SettlementRecord)
+    (:foreign-key :oil-trading-itonami/entityId))
 
-  (action :oil-trading-murakumo/submit-trade-order
-    (:target :oil-trading-murakumo/TradeOrder)
+  (cross-relation :oil-trading-itonami/oilTradingItonamiToRepositoryAnchor
+    (:from :oil-trading-itonami/TradeOrder)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :oil-trading-itonami/repositoryAnchorId))
+
+  (cross-relation :oil-trading-itonami/oilTradingItonamiToCanonicalParent
+    (:from :oil-trading-itonami/TradeOrder)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :oil-trading-itonami/canonicalTargetId))
+
+  (action :oil-trading-itonami/submit-trade-order
+    (:target :oil-trading-itonami/TradeOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submits a new trade order to the Murakumo exchange with specified quantity, side, and limit price."))
+    (:meaning "Submits a new crude oil trade order with validation digest binding and egress posture check."))
 
-  (action :oil-trading-murakumo/execute-trade-order
-    (:target :oil-trading-murakumo/TradeOrder)
+  (action :oil-trading-itonami/execute-trade-order
+    (:target :oil-trading-itonami/TradeOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a submitted trade order as fully executed and triggers position creation."))
+    (:meaning "Executes a validated trade order, transitioning status from PENDING to EXECUTING or FILLED."))
 
-  (action :oil-trading-murakumo/reconcile-settlement
-    (:target :oil-trading-murakumo/SettlementRecord)
+  (action :oil-trading-itonami/activate-refinery-schedule
+    (:target :oil-trading-itonami/RefinerySchedule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reconciles a settlement record against counterparty statements and marks it as reconciled."))
+    (:meaning "Activates a refinery processing schedule, setting isActive to true and validating throughput capacity."))
 
-  (action :oil-trading-murakumo/activate-refinery-schedule
-    (:target :oil-trading-murakumo/RefinerySchedule)
+  (action :oil-trading-itonami/inspect-pipeline-segment
+    (:target :oil-trading-itonami/PipelineLogistics)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates a refinery processing schedule for the defined time window."))
+    (:meaning "Performs an integrity inspection on a pipeline segment, updating lastInspectedAt and isOperational status."))
 
-  (action :oil-trading-murakumo/inspect-pipeline-segment
-    (:target :oil-trading-murakumo/PipelineLogistics)
+  (action :oil-trading-itonami/reconcile-settlement
+    (:target :oil-trading-itonami/SettlementRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a pipeline integrity inspection and updates the last inspection timestamp."))
+    (:meaning "Reconciles a settlement record against trade order volumes and pricing, marking isReconciled when matched."))
 
 )
